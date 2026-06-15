@@ -4,9 +4,15 @@ pipeline {
 
     stages {
 
+        stage('Branch info') {
+            steps {
+                echo 'Running Branch : ${env.BRANCH_NAME}'
+            }
+        }
+
         stage('Build') {
             steps {
-                echo 'Building Application'
+                echo 'Building from develop branch'
             }
         }
 
@@ -15,11 +21,12 @@ pipeline {
                 echo 'Testing Application'
             }
         }
+	stage('Deploy'){
 
-        stage('Deploy') {
-            steps {
-                echo 'Deploying Application'
-            }
-        }
+	    steps {
+	    	echo 'Deploying Application'
+	    }
+
+	}
     }
 }
